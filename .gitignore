@@ -1,0 +1,5 @@
+# Build directories
+build/
+build-linux/
+examples/android/.gradle/
+examples/android/local.properties

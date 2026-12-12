@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/media_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FF101418">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/media_up"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="↑ Up" />
+
+        <TextView
+            android:id="@+id/media_path"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:textColor="#D8E0E8"
+            android:textSize="13sp"
+            android:text="/mmcblk1p1/DCIM/" />
+    </LinearLayout>
+
+    <GridView
+        android:id="@+id/media_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:numColumns="3"
+        android:horizontalSpacing="6dp"
+        android:verticalSpacing="6dp"
+        android:padding="6dp"
+        android:gravity="center"
+        android:scrollbars="vertical" />
+
+    <TextView
+        android:id="@+id/media_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:textColor="#A8B8C8"
+        android:textSize="12sp"
+        android:text="Loading…" />
+</LinearLayout>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050607"
+    android:clipChildren="false">
+
+    <io.github.libuvc.example.AspectRatioTextureView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:keepScreenOn="true" />
+
+    <LinearLayout
+        android:id="@+id/top_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#D91C232B"
+        android:orientation="vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="P200 THERMAL CAMERA"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/usb_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="3dp"
+            android:text="Looking for P200 USB device…"
+            android:textColor="#D8E0E8"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Waiting for USB permission…"
+            android:textColor="#D8E0E8"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/spec_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Thermal detector 256×192 · 4:3 · USB video is processed output"
+            android:textColor="#9FB0BF"
+            android:textSize="11sp" />
+
+        <Spinner
+            android:id="@+id/mode"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aspect"
+                android:textColor="#FFFFFF"
+                android:paddingEnd="6dp" />
+
+            <Spinner
+                android:id="@+id/aspect"
+                android:layout_width="130dp"
+                android:layout_height="44dp"
+                android:saveEnabled="false" />
+
+            <Button
+                android:id="@+id/rotate_left"
+                android:layout_width="48dp"
+                android:layout_height="44dp"
+                android:minWidth="0dp"
+                android:text="↶" />
+
+            <Button
+                android:id="@+id/rotate_right"
+                android:layout_width="48dp"
+                android:layout_height="44dp"
+                android:minWidth="0dp"
+                android:text="↷" />
+
+            <Button
+                android:id="@+id/rotate_180"
+                android:layout_width="56dp"
+                android:layout_height="44dp"
+                android:minWidth="0dp"
+                android:text="180°" />
+
+            <Button
+                android:id="@+id/rotate_reset"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:minWidth="0dp"
+                android:text="Reset" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ToggleButton
+                android:id="@+id/flip_h"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:textOn="Mirror H ✓"
+                android:textOff="Mirror H" />
+
+            <ToggleButton
+                android:id="@+id/flip_v"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:textOn="Mirror V ✓"
+                android:textOff="Mirror V" />
+
+            <Button
+                android:id="@+id/probe_xu"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Read XU" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/xu_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="P200 vendor control: not queried"
+            android:textColor="#9FB0BF"
+            android:textSize="11sp"
+            android:maxLines="2" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/wifi_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Wi-Fi test: disconnected"
+                android:textColor="#D8E0E8"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/wifi_connect"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Camera Wi-Fi" />
+
+            <Button
+                android:id="@+id/wifi_browse"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Files"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/ui_toggle"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="6dp"
+        android:alpha="0.85"
+        android:minWidth="0dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Hide UI"
+        android:textSize="11sp" />
+</FrameLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- InfiRay P200 as observed on this device: VID 0x12d1, PID 0x4341. -->
+    <usb-device vendor-id="4817" product-id="17217" />
+</resources>
