@@ -3,3 +3,11 @@ build/
 build-linux/
 examples/android/.gradle/
 examples/android/local.properties
+
+# Keystore files (signing secrets — NEVER commit)
+*.jks
+*.keystore
+keystore.properties
+keystore/
+signing.properties
+secrets.env
